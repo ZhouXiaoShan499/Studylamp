@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#080907">
 <meta name="format-detection" content="telephone=no">
-<title>学习辅助灯 · WiFi 控制台</title>
+<meta name="robots" content="noindex, nofollow">
+<title>智能交互灯 · WiFi 控制台</title>
 <style>
   :root{
     --bg:#080907;
@@ -69,6 +70,18 @@
     background:linear-gradient(180deg,var(--card-2),var(--card));
     padding:15px 15px 14px;
   }
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+  /* 页面不是设备提供时（https / file://）顶上来：这时的空值不是设备故障，是打不开。 */
+  .notice{border-color:rgba(255,155,143,.34);background:linear-gradient(180deg,rgba(255,155,143,.07),var(--card))}
+  .notice .hint + .hint{margin-top:9px}
+  .notice code{
+    font-family:var(--mono);font-size:11px;padding:1px 5px;border-radius:5px;
+    background:rgba(242,237,226,.07);color:var(--text-soft);
+  }
+  .notice b{color:var(--text-soft);font-weight:600}
   .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
   .card-head h2{margin:0;font-size:12.5px;font-weight:600;letter-spacing:.03em;display:flex;align-items:baseline;gap:8px}
   .card-head h2 em{font-family:var(--mono);font-style:normal;font-size:9.5px;letter-spacing:.16em;color:var(--muted-2);font-weight:400}
@@ -200,11 +213,19 @@
 <body>
 
 <header class="bar">
-  <div class="brand"><b>学习辅助灯</b><span>WiFi 控制台</span></div>
+  <div class="brand"><b>智能交互灯</b><span>WiFi 控制台</span></div>
   <div class="pill" id="link" data-state="off"><i></i><b id="linkText">连接中</b></div>
 </header>
 
 <main>
+  <h1 class="sr-only">智能交互灯 · WiFi 控制台</h1>
+
+  <section class="card notice" id="insecure" hidden aria-label="连接说明">
+    <div class="card-head"><h2>这个地址连不到设备 <em>OFFLINE</em></h2></div>
+    <p class="hint">本页要由设备自己提供：它开的网页在 <code>http://设备IP/</code>，控制台再连 <code>ws://设备IP:81/</code> 拿实时事件。现在这个地址不是设备，两条链路都到不了，所以下面的值全是空的。</p>
+    <p class="hint">打开方式：手机或电脑连设备热点 <b>LAMP-1-xxxx</b>（密码 lamp12345），或用路由器分给设备的 IP 访问。必须是 <code>http://</code> —— 用 https 打开时浏览器会按混合内容拦掉 WebSocket，页面只能停在「HTTP 模式」。</p>
+  </section>
+
   <section class="card" aria-label="语音">
     <div class="card-head">
       <h2>语音 <em>VOICE</em></h2>
@@ -322,7 +343,7 @@
     wifiCard: $('wifiCard'), wifiList: $('wifiList'), wifiSaved: $('wifiSaved'),
     wifiSavedCount: $('wifiSavedCount'), scanWifi: $('scanWifi'),
     events: $('events'), eventsEmpty: $('eventsEmpty'), evCount: $('evCount'),
-    toast: $('toast')
+    toast: $('toast'), insecure: $('insecure')
   };
 
   var MODE_LABEL = { study: '学习', office: '办公', rest: '休息', night: '夜灯', manual: '手动' };
@@ -366,12 +387,18 @@
   // ---------------------------------------------------------------- 连接 ---
   var ws = null, retry = 0, retryTimer = null;
 
+  // 本页只能用设备自己的 http 地址打开：WebSocket 拼的是 ws://location.hostname:81/，
+  // 状态走同源 /api/*。挂在 https（GitHub Pages）或用 file:// 打开时，两条都到不了设备，
+  // 与其每 5 秒重连一次、指示灯永远停在「HTTP 模式」，不如把原因直接说出来。
+  var deviceReachable = location.protocol === 'http:';
+
   function setLink(kind, text) {
     el.link.dataset.state = kind;
     el.linkText.textContent = text;
   }
 
   function connect() {
+    if (!deviceReachable) return;
     clearTimeout(retryTimer);
     var url = 'ws://' + location.hostname + ':81/';
     try { ws = new WebSocket(url); } catch (e) { scheduleRetry(); return; }
@@ -407,6 +434,7 @@
   }
 
   function refresh() {
+    if (!deviceReachable) return;
     fetch('/api/state', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(applyState)
@@ -812,6 +840,7 @@
 
   // 每 15 秒对一次状态，防止 WS 事件丢包后页面停在旧值上。
   setInterval(function () {
+    if (!deviceReachable) return;
     if (!document.hidden) refresh();
     // 保存列表只有在面板展开时才值得拉；顺便把「在用/上次连的」标签刷新掉。
     if (!document.hidden && el.wifiCard.open) loadSaved();
@@ -824,8 +853,13 @@
     if (!document.hidden && (!ws || ws.readyState > 1)) connect();
   });
 
-  connect();
-  refresh();
+  if (deviceReachable) {
+    connect();
+    refresh();
+  } else {
+    el.insecure.hidden = false;
+    setLink('off', '需要设备地址');
+  }
 })();
 </script>
 </body>

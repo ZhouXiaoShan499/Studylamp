@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080907">
-<title>开发者工具 · 实时监测台 · 学习辅助灯</title>
-<meta name="description" content="学习辅助灯 开发者工具：浏览器通过 Web Serial 直连 ESP32-S3 原生 USB，显示麦克风电平、VAD、命令词命中与事件流。需要设备与 Chrome / Edge 桌面版。不是产品功能。">
+<meta name="robots" content="noindex, nofollow">
+<title>开发者工具 · 实时监测台 · 智能交互灯</title>
+<meta name="description" content="智能交互灯 开发者工具：浏览器通过 Web Serial 直连 ESP32-S3 原生 USB，显示麦克风电平、VAD、命令词命中与事件流。需要设备与 Chrome / Edge 桌面版。不是产品功能。">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <style>
@@ -22,6 +23,10 @@
   }
   ::selection{background:rgba(229,183,118,.24);color:#fff9ed}
   :where(a,button):focus-visible{outline:2px solid var(--site-accent);outline-offset:3px}
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
 
   /* ------------------------------------------------------------------ 顶栏 */
   .deck-head{
@@ -371,6 +376,7 @@
 </p>
 
 <main class="deck" id="main">
+<h1 class="sr-only">实时监测台 · 智能交互灯开发者工具</h1>
   <section class="card deck-scope" aria-label="麦克风输入电平">
     <header class="card-head">
       <h2>输入电平 <em>INPUT LEVEL</em></h2>
