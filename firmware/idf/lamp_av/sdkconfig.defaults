@@ -23,8 +23,14 @@ CONFIG_FREERTOS_HZ=1000
 CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
 CONFIG_COMPILER_OPTIMIZATION_PERF=y
 
-# ---- 日志 ---------------------------------------------------------------
+# ---- 日志 / 控制台 -------------------------------------------------------
 CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+# 控制台只走 UART0（COM5）。USB-Serial-JTAG 必须关，否则 usb_host 装不上
+# HCD（docs/42 §3 补丁④）：GPIO19/20 归 CAM12，不能再当 USB 串口用。
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+CONFIG_USJ_ENABLE_USB_SERIAL_JTAG=n
 
 # ---- ESP-SR 模型选择 ----------------------------------------------------
 # 中文命令词：MultiNet7（仅 S3 / P4 / S31 支持，识别率比 mn5/mn6 好）

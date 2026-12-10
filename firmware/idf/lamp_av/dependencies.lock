@@ -9,6 +9,12 @@ dependencies:
       registry_url: https://components.espressif.com
       type: service
     version: 1.7.19~2
+  espressif/cmake_utilities:
+    dependencies: []
+    source:
+      path: D:\study lamp\lamp\lamp\firmware\idf\lamp_av\components\espressif__cmake_utilities
+      type: local
+    version: 0.5.3
   espressif/dl_fft:
     component_hash: 965be7152132b365061abf5fc5fc7b85e525f73b94a204cdda61cfe9572c0d77
     dependencies:
@@ -99,8 +105,9 @@ dependencies:
       type: idf
     version: 5.4.3
 direct_dependencies:
+- espressif/cmake_utilities
 - espressif/esp-sr
 - idf
-manifest_hash: 0ce58a88344a07a3af78daa38442ddc477df03ffc64eef963ba7599bca54e191
+manifest_hash: 1bf8f09b084e93d4049a3405ad1646da87630f8085d3fab3e44c7cd50bb6f407
 target: esp32s3
 version: 2.0.0
