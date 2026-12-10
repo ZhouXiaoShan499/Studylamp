@@ -435,7 +435,7 @@
        <div class="site-wrap motion-feature__inner">
          <div class="motion-feature__media" data-reveal>
            <div class="motion-media site-media">
-             <img src="assets/head-lamp1.webp" width="1024" height="1280" loading="lazy" alt="学习辅助灯 头部与双关节臂：圆角白壳、悬浮状态光环、黑色表情屏">
+             <img src="assets/head-lamp1.webp" width="1024" height="1280" loading="lazy" alt="智能交互灯 头部与双关节臂：圆角白壳、悬浮状态光环、黑色表情屏">
              <span class="site-media-label motion-media__label"><span class="mini-dot"></span>HEAD / SERVO JOINT</span>
              <span class="motion-annotation motion-annotation--tilt">PITCH<br><b>点头</b></span>
              <span class="motion-annotation motion-annotation--pan">YAW<br><b>转头</b></span>
@@ -519,7 +519,7 @@
        <div class="site-wrap voice-feature__inner">
          <div class="voice-feature__media" data-reveal>
            <div class="site-media voice-media">
-             <img src="assets/base-lamp1.webp" width="1000" height="500" loading="lazy" alt="学习辅助灯 底座与双关节臂特写：白色半球底座、两段机械臂、黑色关节">
+             <img src="assets/base-lamp1.webp" width="1000" height="500" loading="lazy" alt="智能交互灯 底座与双关节臂特写：白色半球底座、两段机械臂、黑色关节">
              <span class="site-media-label voice-media__label"><span class="mini-dot"></span>VOICE LOOP / PTT</span>
              <div class="voice-wave" aria-hidden="true">
                <svg viewBox="0 0 120 80" fill="none">
@@ -544,7 +544,7 @@
          <div class="voice-feature__copy" data-reveal style="--reveal-delay:.08s">
            <p class="site-kicker">04 / CONVERSATION</p>
            <h2 class="site-title" id="voiceTitle">你说一句，<br><span class="accent">它用动作和表情回答。</span></h2>
-           <p class="site-lead">按下对话键说一句话，学习辅助灯 把问题交给云端大模型，再用语音、屏幕表情和一次点头回应你。不是另一块屏幕，而是桌面上多了一个会接话的实体。</p>
+           <p class="site-lead">按下对话键说一句话，智能交互灯 把问题交给云端大模型，再用语音、屏幕表情和一次点头回应你。不是另一块屏幕，而是桌面上多了一个会接话的实体。</p>
    
            <ol class="voice-steps">
              <li>
