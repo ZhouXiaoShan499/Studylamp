@@ -1,0 +1,11 @@
+# 智能交互灯 站点
+# 随 web/ 一起发布（.github/workflows/pages.yml 上传的是 web 目录）。
+
+User-agent: *
+Allow: /
+
+# 工程调试页（设备 WiFi 控制台、串口实时监测台）不在导航里，
+# 页面内部也带了 <meta name="robots" content="noindex, nofollow">，这里不再单独 Disallow：
+# 屏蔽抓取会让爬虫看不到那条 noindex，反而更容易被别的站点带进索引。
+
+Sitemap: https://zhouxiaoshan499.github.io/Studylamp/sitemap.xml

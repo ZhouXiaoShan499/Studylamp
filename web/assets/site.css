@@ -1,12 +1,9 @@
 /* ==========================================================================
-   学习辅助灯 site shell
+   智能交互灯 site shell
    Shared by the marketing pages and the interactive simulator.
    ========================================================================== */
 :root{
   --site-bg:#080907;
-  --site-bg-soft:#0d0f0b;
-  --site-surface:#11130f;
-  --site-surface-2:#171a14;
   --site-text:#f2ede2;
   --site-text-soft:#cfc8b9;
   --site-muted:#8f9286;
@@ -14,7 +11,6 @@
   --site-line:rgba(242,237,226,.09);
   --site-line-strong:rgba(242,237,226,.16);
   --site-accent:#e5b776;
-  --site-accent-soft:rgba(229,183,118,.12);
   --site-green:#b6cba8;
   --site-sans:"Segoe UI","SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
   --site-serif:"Iowan Old Style","Baskerville","Songti SC","STSong","SimSun",serif;
@@ -28,14 +24,11 @@
      浅带底色不再用暖黄 #e8e1d3（饱和度 32%），改用低饱和暖白（约 5%），
      否则中性灰调的渲染图衬在黄底上会显脏。 */
   --paper:#ece9e6;
-  --paper-2:#e4e0dc;
-  --paper-3:#d7d2cc;
   --paper-line:rgba(34,30,27,.13);
   --paper-line-soft:rgba(34,30,27,.07);
   --ink:#221e1b;
   --ink-soft:#5c554e;
-  --ink-muted:#8a8177;
-  --warm-black:#12100e;
+  --ink-muted:#6e655b;
 
   /* 字号阶梯 — 全站 15px 以下只用这五级，物理下限 11px。
      原来散着 5px / 5.5 / 6 / 6.5 / 7 / 7.2 / 7.5 / 8 / 8.5 / 9 / 9.5 / 10 /
